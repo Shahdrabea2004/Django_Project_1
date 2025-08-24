@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trainee List</title>
+</head>
+<body>
+    <h1>All Trainees</h1>
+    <a href="{% url 'trainee_add' %}">➕ Add Trainee</a>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th> 
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+        {% for trainee in trainees %}
+        <tr>
+            <td>{{ trainee.id }}</td>
+            <td>{{ trainee.name }}</td>
+            <td>{{ trainee.email }}</td>
+            <td>{{ trainee.age }}</td>
+            <td>{{ trainee.course.title }}
+            <td>
+                <a href="{% url 'trainee_edit' trainee.id %}">✏ Edit</a> |
+                <a href="{% url 'trainee_delete' trainee.id %}">❌ Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No trainees found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

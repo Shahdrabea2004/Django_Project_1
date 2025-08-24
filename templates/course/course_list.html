@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<h1>Course List</h1>
+<a href="{% url 'course_add' %}">Add New Course</a>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Duration</th>
+        <th>Actions</th>
+    </tr>
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.title }}</td>
+        <td>{{ course.description }}</td>
+        <td>{{ course.duration }}</td>
+        <td>
+            <a href="{% url 'course_edit' course.pk %}">Edit</a> |
+            <a href="{% url 'course_delete' course.pk %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

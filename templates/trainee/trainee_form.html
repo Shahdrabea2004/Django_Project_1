@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trainee Form</title>
+</head>
+<body>
+    <h1>{% if form.instance.pk %}Edit Trainee{% else %}Add Trainee{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">💾 Save</button>
+        <a href="{% url 'trainee_list' %}">⬅ Back</a>
+    </form>
+</body>
+</html>
